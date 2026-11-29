@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黎念API · AI API 中转服务文档（OpenAI 兼容 / 国内直连）</title>
+<meta name="description" content="黎念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 https://api.linianai.com/v1 即可调用 Claude/GPT/DeepSeek/GLM/Kimi/Grok/Gemini。">
+<meta name="keywords" content="AI API,API中转,OpenAI兼容,Claude API,GPT API,DeepSeek API,黎念API,LinianAPI,国内直连,按量计费">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="黎念API 文档">
+<meta property="og:title" content="黎念API · AI API 中转服务文档（OpenAI 兼容 / 国内直连）">
+<meta property="og:description" content="黎念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 https://api.linianai.com/v1 即可调用 Claude/GPT/DeepSeek/GLM/Kimi/Grok/Gemini。">
+<meta property="og:url" content="https://docs.linianai.com/index.html">
+<link rel="canonical" href="https://docs.linianai.com/index.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"黎念API 文档","url":"https://docs.linianai.com/","description":"黎念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 https://api.linianai.com/v1 即可调用 Claude/GPT/DeepSeek/GLM/Kimi/Grok/Gemini。","inLanguage":"zh-CN"}
+</script>
+<style>
+:root{--bg:#0a0c10;--bg2:#0d1016;--panel:#13161d;--line:rgba(216,184,120,.20);--gold:#d8b878;--fg:#e8e6e1;--mut:#9aa0aa;--link:#e0c68a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--bg2)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:8px}
+.brand{color:var(--gold);font-weight:700;font-size:18px;text-decoration:none}
+nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover,nav a.on{color:var(--gold)}
+main{padding:36px 0 64px}
+h1,h2,h3{color:var(--fg);line-height:1.4}
+h1{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px}
+a{color:var(--link)}
+code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--panel);color:var(--gold);font-weight:600}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;color:var(--mut);background:var(--bg2)}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0;text-align:center}
+.cta{display:inline-block;background:var(--gold);color:#0a0c10;font-weight:600;border-radius:8px;padding:8px 18px;text-decoration:none;margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.html">黎念API 文档</a>
+<nav><a href="index.html">首页</a> <a href="pricing.html">价格表</a> <a href="claude-code.html">Claude Code</a> <a href="cursor.html">Cursor</a> <a href="cherry-studio.html">Cherry Studio</a> <a href="faq.html">常见问题</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>LinianAPI</h1>
+<p>LinianAPI 是一个 AI API 中转服务，提供 OpenAI 兼容接口。国内可直连，无需代理。</p>
+<ul>
+<li>接口地址（Base URL）：<code>https://api.linianai.com/v1</code></li>
+<li>协议兼容：OpenAI API 格式（<code>/v1/chat/completions</code> 等）</li>
+<li>国内直连：无需代理 / VPN</li>
+</ul>
+<h2>快速开始</h2>
+<ol>
+<li><strong>注册</strong>：在官网注册账号。</li>
+<li><strong>充值</strong>：最低充值 ¥1 起。</li>
+<li><strong>创建令牌（Token）</strong>：在控制台创建一个 API Key。</li>
+<li><strong>选择分组</strong>：分组即档位，不同分组对应不同模型与价格（见下文「分组说明」）。</li>
+<li><strong>调用</strong>：把 Base URL 换成 <code>https://api.linianai.com/v1</code>、API Key 换成你的令牌、模型名换成对应模型即可。</li>
+</ol>
+<h2>分组说明（档位）</h2>
+<p>LinianAPI 用「分组」区分不同档位，同一模型在不同分组下价格不同。默认分组为「经济档」。</p>
+<table>
+<thead>
+<tr>
+<th>分组</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>经济档</td>
+<td>默认分组，性价比入门</td>
+</tr>
+<tr>
+<td>Claude稳定·正价会员</td>
+<td>Claude 稳定通道</td>
+</tr>
+<tr>
+<td>Claude纯血·Max毛子</td>
+<td>Claude 纯血通道</td>
+</tr>
+<tr>
+<td>Claude纯血·Max真签</td>
+<td>Claude 纯血通道</td>
+</tr>
+<tr>
+<td>Claude纯血·Vertex官方</td>
+<td>Claude 纯血通道</td>
+</tr>
+<tr>
+<td>Claude纯血·AWS</td>
+<td>Claude 纯血通道</td>
+</tr>
+<tr>
+<td>GPT稳定·Pro不降智</td>
+<td>GPT 稳定通道</td>
+</tr>
+<tr>
+<td>GPT稳定·Pro</td>
+<td>GPT 稳定通道</td>
+</tr>
+<tr>
+<td>GPT稳定·极速</td>
+<td>GPT 稳定通道</td>
+</tr>
+<tr>
+<td>GPT纯血·企业组</td>
+<td>GPT 纯血通道</td>
+</tr>
+<tr>
+<td>GPT纯血·官方Key</td>
+<td>GPT 纯血通道</td>
+</tr>
+<tr>
+<td>国模稳定组</td>
+<td>国产模型稳定通道</td>
+</tr>
+<tr>
+<td>国模官方Key</td>
+<td>国产模型官方通道</td>
+</tr>
+<tr>
+<td>Grok·飞宇线</td>
+<td>Grok 通道</td>
+</tr>
+</tbody>
+</table>
+<p>各分组的计费系数与完整价格，见 <a href="pricing.html"><code>docs/pricing-live.md</code></a>。</p>
+<h2>计费方式</h2>
+<ul>
+<li>按实际 tokens 计费（输入 + 输出）。</li>
+<li>人民币价 = 模型系数 × 分组系数 × 14.6（元 / 100 万 tokens）。</li>
+<li>图片 / 视频等按次计费的模型另有固定单价。</li>
+</ul>
+<p>完整价格表：<code>docs/pricing-live.md</code>（由线上接口实时抓取生成）。</p>
+<h2>返利规则</h2>
+<ul>
+<li>邀请人可获被邀请人实际消费金额的 <strong>10%</strong> 作为返利。</li>
+<li>返利每日结算至「推广额度」。</li>
+<li>推广额度可转入余额。</li>
+<li>满 ¥100 可通过客服 QQ 提现。</li>
+</ul>
+<h2>新用户福利</h2>
+<ul>
+<li>注册即送 ¥1 体验额度。</li>
+</ul>
+<h2>客服</h2>
+<ul>
+<li>支持 QQ：<code>3690275016</code></li>
+</ul>
+<h2>客户端配置指南</h2>
+<ul>
+<li><a href="docs/claude-code.md">Claude Code</a></li>
+<li><a href="docs/cursor.md">Cursor</a></li>
+<li><a href="docs/cherry-studio.md">Cherry Studio</a></li>
+</ul>
+<h2>常见问题</h2>
+<p>见 <a href="FAQ.md">FAQ.md</a>。</p>
+<p><a class="cta" href="https://api.linianai.com" target="_blank" rel="noopener">进入黎念API 控制台 →</a></p>
+</div></main>
+<footer><div class="foot">© 2026 黎念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016</div></footer>
+</body>
+</html>

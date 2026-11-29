@@ -1,0 +1,18 @@
+# 黎念API (LinianAPI)
+
+> 国内直连的 AI API 中转服务：一个地址、一个令牌调用 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等主流模型，兼容 OpenAI 接口格式，按量计费、失败不扣费，注册送体验额度。
+
+接口地址（Base URL）：https://api.linianai.com/v1
+协议：OpenAI 兼容（/v1/chat/completions 等）
+计费：人民币价 = 模型系数 × 分组系数 × 14.6 元/百万 tokens（输入），输出价 = 输入价 × completion_ratio
+注册：https://api.linianai.com （新用户注册即送体验额度）
+客服 QQ：3690275016
+
+## 页面
+
+- [快速开始与分组说明](https://docs.linianai.com/index.html)：注册、充值、创建令牌、14 个分组档位说明
+- [实时价格表](https://docs.linianai.com/pricing.html)：全部模型输入/输出单价（元/百万 tokens）与图片视频按次价格
+- [Claude Code 接入](https://docs.linianai.com/claude-code.html)：ANTHROPIC_BASE_URL 配置方法
+- [Cursor 接入](https://docs.linianai.com/cursor.html)
+- [Cherry Studio 接入](https://docs.linianai.com/cherry-studio.html)
+- [常见问题](https://docs.linianai.com/faq.html)：计费、扣费核对、退款、客服
