@@ -12,29 +12,29 @@ import markdown
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
 BASE = "https://docs.linianai.com"
-SITE_NAME = "黎念API 文档"
-DESC = ("黎念API（LinianAPI）是国内直连的 AI API 中转服务：一个地址 "
+SITE_NAME = "狸念API 文档"
+DESC = ("狸念API（LinianAPI）是国内直连的 AI API 中转服务：一个地址 "
         "https://api.linianai.com/v1 兼容 OpenAI 接口格式，聚合 Claude、GPT、"
         "DeepSeek、GLM、Kimi、Grok、Gemini 等主流模型，按量计费、失败不扣费，"
         "注册即送体验额度。")
 
 # 页面定义: (源md, 输出名, 标题, 描述)
 PAGES = [
-    ("README.md", "index.html", "黎念API · AI API 中转服务文档（OpenAI 兼容 / 国内直连）",
-     "黎念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 "
+    ("README.md", "index.html", "狸念API · AI API 中转服务文档（OpenAI 兼容 / 国内直连）",
+     "狸念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 "
      "https://api.linianai.com/v1 即可调用 Claude/GPT/DeepSeek/GLM/Kimi/Grok/Gemini。"),
-    ("docs/pricing-live.md", "pricing.html", "黎念API 价格表 - 全模型实时价格（元/百万tokens）",
-     "黎念API 全模型价格表：Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 及图片视频模型"
+    ("docs/pricing-live.md", "pricing.html", "狸念API 价格表 - 全模型实时价格（元/百万tokens）",
+     "狸念API 全模型价格表：Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 及图片视频模型"
      "按量计费价格，分组档位系数与计费公式说明。"),
-    ("docs/claude-code.md", "claude-code.html", "在 Claude Code 中使用黎念API - 配置指南",
-     "Claude Code 接入黎念API 配置方法：ANTHROPIC_BASE_URL 设为 https://api.linianai.com "
+    ("docs/claude-code.md", "claude-code.html", "在 Claude Code 中使用狸念API - 配置指南",
+     "Claude Code 接入狸念API 配置方法：ANTHROPIC_BASE_URL 设为 https://api.linianai.com "
      "或 Base URL 设为 https://api.linianai.com/v1。"),
-    ("docs/cursor.md", "cursor.html", "在 Cursor 中使用黎念API - 配置指南",
-     "Cursor 接入黎念API：Base URL 设为 https://api.linianai.com/v1，填入令牌与模型名即可。"),
-    ("docs/cherry-studio.md", "cherry-studio.html", "在 Cherry Studio 中使用黎念API - 配置指南",
-     "Cherry Studio 添加黎念API 服务商：OpenAI 兼容地址 https://api.linianai.com/v1。"),
-    ("FAQ.md", "faq.html", "黎念API 常见问题 FAQ - 计费/退款/扣费核对",
-     "黎念API 常见问题：如何计费、失败是否扣费、如何核对扣费、余额退款、客服联系方式。"),
+    ("docs/cursor.md", "cursor.html", "在 Cursor 中使用狸念API - 配置指南",
+     "Cursor 接入狸念API：Base URL 设为 https://api.linianai.com/v1，填入令牌与模型名即可。"),
+    ("docs/cherry-studio.md", "cherry-studio.html", "在 Cherry Studio 中使用狸念API - 配置指南",
+     "Cherry Studio 添加狸念API 服务商：OpenAI 兼容地址 https://api.linianai.com/v1。"),
+    ("FAQ.md", "faq.html", "狸念API 常见问题 FAQ - 计费/退款/扣费核对",
+     "狸念API 常见问题：如何计费、失败是否扣费、如何核对扣费、余额退款、客服联系方式。"),
 ]
 
 # md 内部链接 -> 静态页映射
@@ -54,7 +54,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="keywords" content="AI API,API中转,OpenAI兼容,Claude API,GPT API,DeepSeek API,黎念API,LinianAPI,国内直连,按量计费">
+<meta name="keywords" content="AI API,API中转,OpenAI兼容,Claude API,GPT API,DeepSeek API,狸念API,LinianAPI,国内直连,按量计费">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{site}">
 <meta property="og:title" content="{title}">
@@ -93,14 +93,14 @@ blockquote{{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;col
 </head>
 <body>
 <header><div class="wrap hd">
-<a class="brand" href="index.html">黎念API 文档</a>
+<a class="brand" href="index.html">狸念API 文档</a>
 <nav>{nav}</nav>
 </div></header>
 <main><div class="wrap">
 {body}
-<p><a class="cta" href="https://api.linianai.com" target="_blank" rel="noopener">进入黎念API 控制台 →</a></p>
+<p><a class="cta" href="https://api.linianai.com" target="_blank" rel="noopener">进入狸念API 控制台 →</a></p>
 </div></main>
-<footer><div class="foot">© 2026 黎念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016<br><a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="https://xinquji.com/badge" alt="Featured on 新趣集" style="width:200px;height:54px;" width="200" height="54" /></a><a href="https://doforai.tools" target="_blank"><img src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54"></a></div></footer>
+<footer><div class="foot">© 2026 狸念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016<br><a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="https://xinquji.com/badge" alt="Featured on 新趣集" style="width:200px;height:54px;" width="200" height="54" /></a><a href="https://doforai.tools" target="_blank"><img src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54"></a></div></footer>
 </body>
 </html>"""
 
@@ -171,7 +171,7 @@ Sitemap: https://docs.linianai.com/sitemap.xml
 
     # llms.txt（GEO：给大模型的结构化站点摘要）
     (OUT / "llms.txt").write_text(
-        f"""# 黎念API (LinianAPI)
+        f"""# 狸念API (LinianAPI)
 
 > 国内直连的 AI API 中转服务：一个地址、一个令牌调用 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等主流模型，兼容 OpenAI 接口格式，按量计费、失败不扣费，注册送体验额度。
 

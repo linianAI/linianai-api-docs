@@ -1,4 +1,4 @@
-# 黎念API (LinianAPI)
+# 狸念API (LinianAPI)
 
 > 国内直连的 AI API 中转服务：一个地址、一个令牌调用 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等主流模型，兼容 OpenAI 接口格式，按量计费、失败不扣费，注册送体验额度。
 
