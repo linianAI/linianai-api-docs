@@ -1,6 +1,6 @@
 # LinianAPI 价格表（实时抓取）
 
-> 抓取时间：2026-12-07T23:40:23+0800
+> 抓取时间：2026-12-07T23:59:16+0800
 > 数据来源：`GET https://api.linianai.com/api/pricing`（pricing_version `a42d372ccf0b5dd13ecf7120`）
 
 ## 计费公式
@@ -38,7 +38,7 @@
 | claude-fable-5-2 | 19.2 | 96 | 经济档 |
 | claude-haiku-4-5-20251001 | 6.935 | 34.675 | 经济档 |
 | claude-opus-4-6 | 34.675 | 173.375 | Claude稳定·正价会员、经济档 |
-| claude-sonnet-4-5 | 547.5 | 2737.5 | 经济档 |
+| claude-sonnet-4-5 | 20.805 | 104.025 | 经济档 |
 | codex-auto-review | 19.6166 | 235.3987 | 经济档 |
 | deepseek-v4.1-flash-1017 | 0.3869 | 1.5476 | 经济档、国模稳定组 |
 | gemini-3.5-flash | 9 | 54.0001 | 经济档 |
