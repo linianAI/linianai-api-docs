@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API 接口说明 - OpenAI / Anthropic 兼容调用示例</title>
+<meta name="description" content="狸念API 接口文档：Base URL https://api.linianai.com/v1，鉴权方式、chat/completions、messages、embeddings、images、audio 接口，流式输出、错误码与重试建议。">
+<meta name="keywords" content="AI API,API中转,OpenAI兼容,Claude API,GPT API,DeepSeek API,狸念API,LinianAPI,国内直连,按量计费">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="狸念API 文档">
+<meta property="og:title" content="API 接口说明 - OpenAI / Anthropic 兼容调用示例">
+<meta property="og:description" content="狸念API 接口文档：Base URL https://api.linianai.com/v1，鉴权方式、chat/completions、messages、embeddings、images、audio 接口，流式输出、错误码与重试建议。">
+<meta property="og:url" content="https://docs.linianai.com/api.html">
+<link rel="canonical" href="https://docs.linianai.com/api.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"狸念API 文档","url":"https://docs.linianai.com/","description":"狸念API 接口文档：Base URL https://api.linianai.com/v1，鉴权方式、chat/completions、messages、embeddings、images、audio 接口，流式输出、错误码与重试建议。","inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"狸念API","alternateName":["LinianAPI","狸念API"],"url":"https://api.linianai.com/","description":"国内直连的 AI API 中转服务，OpenAI 兼容接口，聚合 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等模型，按量计费、失败不扣费。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"文档首页","item":"https://docs.linianai.com/index.html"},{"@type":"ListItem","position":2,"name":"API 接口说明","item":"https://docs.linianai.com/api.html"}]}</script>
+
+<style>
+:root{--bg:#0a0c10;--bg2:#0d1016;--panel:#13161d;--line:rgba(216,184,120,.20);--gold:#d8b878;--fg:#e8e6e1;--mut:#9aa0aa;--link:#e0c68a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--bg2)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:8px}
+.brand{color:var(--gold);font-weight:700;font-size:18px;text-decoration:none}
+nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover,nav a.on{color:var(--gold)}
+main{padding:36px 0 64px}
+h1,h2,h3{color:var(--fg);line-height:1.4}
+h1{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px}
+a{color:var(--link)}
+code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--panel);color:var(--gold);font-weight:600}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;color:var(--mut);background:var(--bg2)}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0;text-align:center}
+.cta{display:inline-block;background:var(--gold);color:#0a0c10;font-weight:600;border-radius:8px;padding:8px 18px;text-decoration:none;margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.html">狸念API 文档</a>
+<nav><a href="index.html">首页</a> <a href="pricing.html">价格表</a> <a href="api.html">接口</a> <a href="billing.html">计费</a> <a href="choose.html">选型</a> <a href="claude-code.html">Claude Code</a> <a href="cursor.html">Cursor</a> <a href="cherry-studio.html">Cherry Studio</a> <a href="usdt.html">USDT</a> <a href="faq.html">常见问题</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>API 接口说明（OpenAI / Anthropic 兼容）</h1>
+<p>狸念API 对外只暴露一个域名：<strong><code>https://api.linianai.com</code></strong>。OpenAI 兼容接口挂在 <code>/v1</code> 下，Anthropic 原生接口是 <code>/v1/messages</code>。换掉 Base URL 和 API Key，原有代码不用改。</p>
+<h2>鉴权</h2>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>请求头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI 兼容</td>
+<td><code>Authorization: Bearer sk-你的令牌</code></td>
+</tr>
+<tr>
+<td>Anthropic 原生</td>
+<td><code>x-api-key: sk-你的令牌</code><br><code>anthropic-version: 2023-06-01</code></td>
+</tr>
+</tbody>
+</table>
+<p>令牌在控制台「令牌」页创建，可以给每个项目单独建一个，方便限额和停用。令牌就是计费与限流的单位：日志、余额、分组都挂在它上面。</p>
+<h2>支持的接口</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>用途</th>
+<th>协议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v1/models</code></td>
+<td>列出当前可调用模型</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/chat/completions</code></td>
+<td>对话 / 流式输出 / 工具调用</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/responses</code></td>
+<td>Responses 风格调用</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/messages</code></td>
+<td>对话（Claude 原生格式）</td>
+<td>Anthropic</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/embeddings</code></td>
+<td>文本向量</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/images/generations</code></td>
+<td>文生图</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/audio/speech</code></td>
+<td>语音合成</td>
+<td>OpenAI</td>
+</tr>
+</tbody>
+</table>
+<p>模型名以<a href="pricing.html">价格表</a>为准。写错模型名不会「自动降级」，会直接返回错误——这是故意的，避免你以为在跑 A 模型、实际被路由到 B 模型。</p>
+<h2>OpenAI 兼容调用</h2>
+<pre><code class="language-bash">curl https://api.linianai.com/v1/chat/completions \
+  -H &quot;Authorization: Bearer $LINIAN_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;model&quot;: &quot;gpt-5.6-luna&quot;,
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;用一句话解释什么是 token&quot;}],
+    &quot;stream&quot;: false
+  }'
+</code></pre>
+<p>Python（官方 openai SDK，只改两行）：</p>
+<pre><code class="language-python">from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.linianai.com/v1&quot;,
+    api_key=&quot;sk-你的令牌&quot;,
+)
+resp = client.chat.completions.create(
+    model=&quot;claude-sonnet-4-5&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}],
+)
+print(resp.choices[0].message.content)
+</code></pre>
+<p>流式输出把 <code>stream=True</code> 打开即可，返回标准 SSE：</p>
+<pre><code class="language-python">stream = client.chat.completions.create(
+    model=&quot;deepseek-v4.1-flash&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;写一个 Python 快速排序&quot;}],
+    stream=True,
+)
+for chunk in stream:
+    delta = chunk.choices[0].delta.content
+    if delta:
+        print(delta, end=&quot;&quot;, flush=True)
+</code></pre>
+<h2>Anthropic 原生调用（Claude）</h2>
+<p>Anthropic SDK 会自动在 <code>base_url</code> 后面拼 <code>/v1/messages</code>，所以这里填<strong>不带 <code>/v1</code></strong> 的域名：</p>
+<pre><code class="language-python">from anthropic import Anthropic
+
+client = Anthropic(
+    base_url=&quot;https://api.linianai.com&quot;,
+    api_key=&quot;sk-你的令牌&quot;,
+)
+msg = client.messages.create(
+    model=&quot;claude-sonnet-4-5&quot;,
+    max_tokens=1024,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}],
+)
+print(msg.content[0].text)
+</code></pre>
+<p>Claude Code 等工具的配置方式见 <a href="claude-code.html">Claude Code 接入指南</a>。</p>
+<h2>兼容参数</h2>
+<p>对话接口透传以下常规参数，具体是否生效取决于上游模型：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model</code></td>
+<td>必填，模型名</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>必填，<code>role</code> + <code>content</code> 数组</td>
+</tr>
+<tr>
+<td><code>stream</code></td>
+<td><code>true</code> 时返回 SSE 流</td>
+</tr>
+<tr>
+<td><code>temperature</code> / <code>top_p</code></td>
+<td>采样参数</td>
+</tr>
+<tr>
+<td><code>max_tokens</code></td>
+<td>输出上限</td>
+</tr>
+<tr>
+<td><code>stop</code></td>
+<td>停止词</td>
+</tr>
+<tr>
+<td><code>tools</code> / <code>tool_choice</code></td>
+<td>函数调用（模型支持时可用）</td>
+</tr>
+</tbody>
+</table>
+<p>不支持某参数时，通常会被忽略而不是报错；如果你依赖某个参数，建议先用小请求验证一次。</p>
+<h2>错误响应</h2>
+<p>错误统一返回 JSON，并带 <code>request id</code>，排查和退款都用它：</p>
+<pre><code class="language-json">{
+  &quot;error&quot;: {
+    &quot;message&quot;: &quot;Invalid token (request id: 20261207163936...)&quot;,
+    &quot;type&quot;: &quot;new_api_error&quot;
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>状态码</th>
+<th>常见原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>401</td>
+<td>令牌无效、被停用或额度耗尽</td>
+<td>检查 <code>Authorization</code>，到控制台看令牌状态</td>
+</tr>
+<tr>
+<td>400</td>
+<td>参数错误、模型名不存在</td>
+<td>对照价格表核对 <code>model</code></td>
+</tr>
+<tr>
+<td>403</td>
+<td>分组无权使用该模型</td>
+<td>换分组或联系客服</td>
+</tr>
+<tr>
+<td>429</td>
+<td>触发限流或并发上限</td>
+<td>指数退避重试；长期需要更高并发找客服</td>
+</tr>
+<tr>
+<td>5xx</td>
+<td>上游通道异常、超时</td>
+<td>稍后重试或换同价位模型；<strong>失败不扣费</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>重试建议</h2>
+<ul>
+<li>5xx 与超时：退避重试 2–3 次（1s / 2s / 4s），仍失败就换模型。</li>
+<li>429：不要立刻重试，先退避；并发打满时重试只会更糟。</li>
+<li>401/400：重试没有意义，先修请求。</li>
+</ul>
+<h2>计费</h2>
+<p>每次调用的扣费明细在控制台「日志」里，<code>quota</code> 与人民币的换算、缓存与失败退款规则见<a href="billing.html">计费与对账说明</a>。实时单价见<a href="pricing.html">价格表</a>。</p>
+<p><a class="cta" href="https://api.linianai.com" target="_blank" rel="noopener">进入狸念API 控制台 →</a></p>
+</div></main>
+<footer><div class="foot">© 2026 狸念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016<br><a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="https://xinquji.com/badge" alt="Featured on 新趣集" style="width:200px;height:54px;" width="200" height="54" /></a><a href="https://doforai.tools" target="_blank"><img src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54"></a></div></footer>
+</body>
+</html>

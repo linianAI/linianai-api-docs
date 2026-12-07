@@ -3,19 +3,23 @@
 > 国内直连的 AI API 中转服务：一个地址、一个令牌调用 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等 95 个模型，兼容 OpenAI 接口格式，按量计费、失败不扣费。
 
 接口地址（Base URL）：https://api.linianai.com/v1
-协议：OpenAI 兼容（/v1/chat/completions 等）
+协议：OpenAI 兼容（/v1/chat/completions 等），另有 Anthropic 原生 /v1/messages
 计费：人民币价 = 模型系数 × 2 × 7.3 元/百万 tokens（输入），输出价 = 输入价 × completion_ratio；图片/视频按张、按次或按时长计费
 支付：支付宝、微信、USDT（TRC20）
 注册：https://api.linianai.com （新用户注册送 ¥0.3 体验额度；被邀请人首充返 25% 给邀请人）
 客服 QQ：3690275016
-价格更新时间：2026-12-07（实时价格表见 https://docs.linianai.com/pricing.html）
+价格更新时间：2026-12-08（实时价格表见 https://docs.linianai.com/pricing.html）
 
 ## 页面
 
-- [快速开始与分组说明](https://docs.linianai.com/index.html)：注册、充值、创建令牌、分组档位说明
-- [实时价格表](https://docs.linianai.com/pricing.html)：全部模型输入/输出单价（元/百万 tokens）与图片视频按次价格
-- [中转站选型指南](https://docs.linianai.com/choose.html)：怎么判断价格透明度、计费口径与稳定性
-- [Claude Code 接入](https://docs.linianai.com/claude-code.html)：ANTHROPIC_BASE_URL 配置方法
-- [Cursor 接入](https://docs.linianai.com/cursor.html)
-- [Cherry Studio 接入](https://docs.linianai.com/cherry-studio.html)
-- [常见问题](https://docs.linianai.com/faq.html)：计费、扣费核对、退款、客服
+- [狸念API · AI API 中转服务文档（OpenAI 兼容 / 国内直连）](https://docs.linianai.com/index.html)：狸念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 https://api.linianai.com/v1 即可调用 Claude/GPT/DeepSeek/GLM/Kimi/Grok/Gemini。
+- [狸念API 价格表](https://docs.linianai.com/pricing.html)：狸念API 全模型价格表：Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 及图片视频模型按量计费价格，分组档位系数与计费公式说明。
+- [API 接口说明](https://docs.linianai.com/api.html)：狸念API 接口文档：Base URL https://api.linianai.com/v1，鉴权方式、chat/completions、messages、embeddings、images、audio 接口，流式输出、错误码与重试建议。
+- [计费方式与扣费核对](https://docs.linianai.com/billing.html)：狸念API 计费说明：人民币单价公式（model_ratio × 2 × 7.3）、输出倍率、缓存与按次计费、quota 换算、日志逐笔对账方法、失败不扣费与差异排查。
+- [AI API 中转站怎么选：价格、稳定性与避坑指南（2026）](https://docs.linianai.com/choose.html)：选 AI API 中转站看什么：单价是否公开可复算、计费口径、失败是否扣费、渠道稳定性、支付与售后。附 6 项评估清单和常见套路说明。
+- [在 Claude Code 中使用狸念API](https://docs.linianai.com/claude-code.html)：Claude Code 接入狸念API 配置方法：ANTHROPIC_BASE_URL 设为 https://api.linianai.com 或 Base URL 设为 https://api.linianai.com/v1。
+- [在 Cursor 中使用狸念API](https://docs.linianai.com/cursor.html)：Cursor 接入狸念API：Base URL 设为 https://api.linianai.com/v1，填入令牌与模型名即可。
+- [在 Cherry Studio 中使用狸念API](https://docs.linianai.com/cherry-studio.html)：Cherry Studio 添加狸念API 服务商：OpenAI 兼容地址 https://api.linianai.com/v1。
+- [USDT（TRC20）充值指南](https://docs.linianai.com/usdt.html)：狸念API USDT 充值：TRC20 网络转账步骤、收银台汇率、到账时间、txid 排查、跨网络转账风险与常见问题。
+- [狸念API 常见问题 FAQ](https://docs.linianai.com/faq.html)：狸念API 常见问题：如何计费、失败是否扣费、如何核对扣费、余额退款、客服联系方式。
+- [全部文档全文](https://docs.linianai.com/llms-full.txt)：站点所有页面的 Markdown 原文，便于一次性检索与引用

@@ -1,6 +1,6 @@
 # LinianAPI 价格表（实时抓取）
 
-> 抓取时间：2026-12-07T23:59:16+0800
+> 数据更新时间：2026-12-08T00:42:55+0800（价格没有变化时不重写本文件）
 > 数据来源：`GET https://api.linianai.com/api/pricing`（pricing_version `a42d372ccf0b5dd13ecf7120`）
 
 ## 计费公式

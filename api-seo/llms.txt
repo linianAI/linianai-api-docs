@@ -1,6 +1,6 @@
 # LINIAN API (狸念API)
 
-> Unified AI API gateway: one OpenAI-compatible endpoint for GPT, Claude, Gemini, DeepSeek, GLM, Kimi and Grok. 95 models live (see /api/pricing for the authoritative list). Pay-as-you-go, no failure charge. Payments: Alipay, WeChat, USDT (TRC20).
+> Unified AI API gateway: one OpenAI-compatible endpoint for GPT, Claude, Gemini, DeepSeek, GLM, Kimi and Grok. Full live model list at /api/pricing (authoritative). Pay-as-you-go, no failure charge. Payments: Alipay, WeChat, USDT (TRC20).
 
 Base URL: https://api.linianai.com/v1
 Protocol: OpenAI-compatible (/v1/chat/completions, /v1/images/generations)
@@ -12,8 +12,12 @@ Contact: QQ 3690275016
 ## Key pages
 - Homepage: https://api.linianai.com/
 - Documentation: https://docs.linianai.com/index.html
+- Full docs corpus (one file): https://docs.linianai.com/llms-full.txt
 - Pricing: https://docs.linianai.com/pricing.html
+- API reference (OpenAI + Anthropic): https://docs.linianai.com/api.html
+- Billing & charge verification: https://docs.linianai.com/billing.html
 - How to choose an API relay: https://docs.linianai.com/choose.html
+- USDT (TRC20) top-up: https://docs.linianai.com/usdt.html
 - FAQ: https://docs.linianai.com/faq.html
 - Claude Code setup: https://docs.linianai.com/claude-code.html
 - Cursor setup: https://docs.linianai.com/cursor.html

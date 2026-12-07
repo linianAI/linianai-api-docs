@@ -44,6 +44,12 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 - 图片 / 视频等按次计费的模型按张、按次或按时长计费，单价见价格表。
 
 完整价格表：`docs/pricing-live.md`（由线上接口实时抓取生成）。
+逐笔对账方法与日志字段见 [计费与扣费核对](docs/billing.md)。
+
+## 接口文档
+
+- [API 接口说明](docs/api-reference.md)：OpenAI / Anthropic 兼容、流式输出、错误码、重试建议。
+- 接口地址：`https://api.linianai.com/v1`；Claude 原生格式为 `https://api.linianai.com/v1/messages`。
 
 ## 返利规则
 
@@ -62,7 +68,7 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 ## 支付方式
 
 - 支付宝、微信（国内）
-- USDT（TRC20，海外用户）
+- USDT（TRC20，海外用户）—— 步骤与注意事项见 [USDT 充值指南](docs/usdt.md)
 
 ## 客户端配置指南
 

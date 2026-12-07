@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计费方式与扣费核对 - 公式、日志字段、失败退款</title>
+<meta name="description" content="狸念API 计费说明：人民币单价公式（model_ratio × 2 × 7.3）、输出倍率、缓存与按次计费、quota 换算、日志逐笔对账方法、失败不扣费与差异排查。">
+<meta name="keywords" content="AI API,API中转,OpenAI兼容,Claude API,GPT API,DeepSeek API,狸念API,LinianAPI,国内直连,按量计费">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="狸念API 文档">
+<meta property="og:title" content="计费方式与扣费核对 - 公式、日志字段、失败退款">
+<meta property="og:description" content="狸念API 计费说明：人民币单价公式（model_ratio × 2 × 7.3）、输出倍率、缓存与按次计费、quota 换算、日志逐笔对账方法、失败不扣费与差异排查。">
+<meta property="og:url" content="https://docs.linianai.com/billing.html">
+<link rel="canonical" href="https://docs.linianai.com/billing.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"狸念API 文档","url":"https://docs.linianai.com/","description":"狸念API 计费说明：人民币单价公式（model_ratio × 2 × 7.3）、输出倍率、缓存与按次计费、quota 换算、日志逐笔对账方法、失败不扣费与差异排查。","inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"狸念API","alternateName":["LinianAPI","狸念API"],"url":"https://api.linianai.com/","description":"国内直连的 AI API 中转服务，OpenAI 兼容接口，聚合 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等模型，按量计费、失败不扣费。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"文档首页","item":"https://docs.linianai.com/index.html"},{"@type":"ListItem","position":2,"name":"计费方式与扣费核对","item":"https://docs.linianai.com/billing.html"}]}</script>
+
+<style>
+:root{--bg:#0a0c10;--bg2:#0d1016;--panel:#13161d;--line:rgba(216,184,120,.20);--gold:#d8b878;--fg:#e8e6e1;--mut:#9aa0aa;--link:#e0c68a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+header{border-bottom:1px solid var(--line);background:var(--bg2)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:8px}
+.brand{color:var(--gold);font-weight:700;font-size:18px;text-decoration:none}
+nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover,nav a.on{color:var(--gold)}
+main{padding:36px 0 64px}
+h1,h2,h3{color:var(--fg);line-height:1.4}
+h1{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:12px}
+h2{font-size:20px;margin-top:36px}
+a{color:var(--link)}
+code{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+pre code{border:0;padding:0;background:none}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:var(--panel);color:var(--gold);font-weight:600}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;color:var(--mut);background:var(--bg2)}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0;text-align:center}
+.cta{display:inline-block;background:var(--gold);color:#0a0c10;font-weight:600;border-radius:8px;padding:8px 18px;text-decoration:none;margin:6px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+<a class="brand" href="index.html">狸念API 文档</a>
+<nav><a href="index.html">首页</a> <a href="pricing.html">价格表</a> <a href="api.html">接口</a> <a href="billing.html">计费</a> <a href="choose.html">选型</a> <a href="claude-code.html">Claude Code</a> <a href="cursor.html">Cursor</a> <a href="cherry-studio.html">Cherry Studio</a> <a href="usdt.html">USDT</a> <a href="faq.html">常见问题</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>计费方式与扣费核对</h1>
+<p>狸念API 按量计费：用多少扣多少，调用失败不扣费。这一页把公式、日志字段和常见差异讲清楚，方便你自己复算每一笔。</p>
+<h2>计价公式</h2>
+<p>系统内部用 <code>quota</code> 记账：<strong>500,000 quota = 1 美元额度</strong>。人民币与额度按 <code>1 美元 = 7.3 元</code> 折算。</p>
+<p>按量（token）模型：</p>
+<pre><code>输入价（元 / 100 万 tokens） = model_ratio × 2 × 7.3
+输出价（元 / 100 万 tokens） = 输入价 × completion_ratio
+单次费用 = 输入 tokens / 1,000,000 × 输入价
+        + 输出 tokens / 1,000,000 × 输出价
+</code></pre>
+<p><code>model_ratio</code>、<code>completion_ratio</code> 与最终单价都以<a href="pricing.html">价格表</a>为准。各分组当前同价（<code>group_ratio</code> 全为 1），选分组只影响线路，不加价。</p>
+<p>按次（图片 / 视频）模型：</p>
+<pre><code>单次费用 = 计费表达式里的固定美元数 × 7.3
+</code></pre>
+<p>例如表达式 <code>fixed(0.059361)</code> 就是每次 0.059361 美元 ≈ <strong>¥0.43 / 张</strong>。价格表里直接给出人民币单价，不需要自己换算。</p>
+<h2>一个完整例子</h2>
+<p>以 <code>claude-sonnet-4-5</code> 为例：<code>model_ratio = 1.425</code>，<code>completion_ratio = 5</code>。</p>
+<ul>
+<li>输入价 = 1.425 × 2 × 7.3 = <strong>¥20.805 / 百万 tokens</strong></li>
+<li>输出价 = 20.805 × 5 = <strong>¥104.025 / 百万 tokens</strong></li>
+</ul>
+<p>一次请求用了 1,000 输入 tokens、500 输出 tokens：</p>
+<pre><code>1,000 / 1,000,000 × 20.805 = 0.020805 元
+  500 / 1,000,000 × 104.025 = 0.0520125 元
+合计 ≈ 0.0728 元（日志 quota ≈ 4,988）
+</code></pre>
+<h2>日志里看什么</h2>
+<p>控制台「日志」每条记录包含：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型 / 渠道</td>
+<td>实际命中的模型与线路</td>
+</tr>
+<tr>
+<td>提示 tokens（<code>prompt_tokens</code>）</td>
+<td>输入 tokens</td>
+</tr>
+<tr>
+<td>补全 tokens（<code>completion_tokens</code>）</td>
+<td>输出 tokens，含部分模型的思考 tokens</td>
+</tr>
+<tr>
+<td>缓存 tokens</td>
+<td>Claude 等模型的缓存写入 / 命中，单独计价</td>
+</tr>
+<tr>
+<td><code>quota</code></td>
+<td>本次扣费额度；<code>quota ÷ 500,000 × 7.3</code> = 人民币</td>
+</tr>
+<tr>
+<td>request id</td>
+<td>排查与补扣的唯一凭据</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>缓存命中按更低的缓存倍率计费，具体单价随模型不同，以当次日志金额为准。缓存能显著降低长上下文重复调用的成本。</p>
+</blockquote>
+<h2>失败为什么不扣费</h2>
+<p>上游返回错误、超时、通道不可用时，系统会把本次扣费退回，日志记为失败、金额为 0。如果你发现失败请求仍然扣了钱：</p>
+<ol>
+<li>在日志里复制该条 <code>request id</code>；</li>
+<li>带上模型名、时间、金额找客服 QQ <code>3690275016</code>；</li>
+<li>核对后补回余额。</li>
+</ol>
+<h2>常见差异</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自己按字数估算，比日志少</td>
+<td>中文一个汉字通常不止 1 token，代码和标点也占 token</td>
+</tr>
+<tr>
+<td>输出比输入贵很多</td>
+<td><code>completion_ratio</code> 普遍大于 1，输出 token 单价更高</td>
+</tr>
+<tr>
+<td>同一模型不同时间单价不同</td>
+<td>少数模型分时计价（高峰 / 闲时），价格表已标注</td>
+</tr>
+<tr>
+<td>思考型模型扣费偏高</td>
+<td>推理 tokens 计入输出，与官方口径一致</td>
+</tr>
+<tr>
+<td>图片 / 视频费用和 token 无关</td>
+<td>按张、按次或按时长计费，见价格表「按次计费模型」</td>
+</tr>
+<tr>
+<td>分组换了价格没变</td>
+<td>分组同价，只影响线路与稳定性</td>
+</tr>
+</tbody>
+</table>
+<h2>公开价格数据</h2>
+<p>价格页由线上 <code>GET https://api.linianai.com/api/pricing</code> 实时生成，JSON 里带每个模型的 <code>billing_expr</code>、<code>model_ratio</code>、<code>completion_ratio</code>。想批量核对或做比价脚本，直接读这个接口，不用抓页面。</p>
+<pre><code class="language-bash">curl -s https://api.linianai.com/api/pricing | head -c 400
+</code></pre>
+<p><a class="cta" href="https://api.linianai.com" target="_blank" rel="noopener">进入狸念API 控制台 →</a></p>
+</div></main>
+<footer><div class="foot">© 2026 狸念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016<br><a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="https://xinquji.com/badge" alt="Featured on 新趣集" style="width:200px;height:54px;" width="200" height="54" /></a><a href="https://doforai.tools" target="_blank"><img src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54"></a></div></footer>
+</body>
+</html>

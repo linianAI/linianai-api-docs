@@ -160,7 +160,7 @@ def main():
 
     L = []
     L.append("# LinianAPI 价格表（实时抓取）\n")
-    L.append("> 抓取时间：%s" % time.strftime("%Y-%m-%dT%H:%M:%S%z"))
+    L.append("> 数据更新时间：%s（价格没有变化时不重写本文件）" % time.strftime("%Y-%m-%dT%H:%M:%S%z"))
     L.append("> 数据来源：`GET https://api.linianai.com/api/pricing`（pricing_version `%s`）\n"
              % version[:24])
     L.append("## 计费公式\n")
@@ -196,7 +196,13 @@ def main():
         L.append("| %s | %s | %s | %s |" % (name, price, note, gtxt))
     L.append("")
 
-    OUT.write_text("\n".join(L), encoding="utf-8")
+    text = "\n".join(L)
+    old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+    strip_time = lambda t: re.sub(r"^> 数据更新时间：.*\n?", "", t, flags=re.M)
+    if old and strip_time(old) == strip_time(text):
+        print("价格与上次一致，%s 保持不变" % OUT)
+        return
+    OUT.write_text(text, encoding="utf-8")
     print("写出 %s：按量 %d 个、分时 %d 个、按次 %d 个（共 %d）"
           % (OUT, len(token_rows), len(notes), len(percall_rows), len(data)))
 
