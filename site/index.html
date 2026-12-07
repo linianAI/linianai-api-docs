@@ -15,6 +15,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"狸念API 文档","url":"https://docs.linianai.com/","description":"狸念API 快速开始：注册、充值、创建令牌、选择分组档位，把 Base URL 换成 https://api.linianai.com/v1 即可调用 Claude/GPT/DeepSeek/GLM/Kimi/Grok/Gemini。","inLanguage":"zh-CN"}
 </script>
+
 <style>
 :root{--bg:#0a0c10;--bg2:#0d1016;--panel:#13161d;--line:rgba(216,184,120,.20);--gold:#d8b878;--fg:#e8e6e1;--mut:#9aa0aa;--link:#e0c68a}
 *{box-sizing:border-box}
@@ -45,7 +46,7 @@ blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;colo
 <body>
 <header><div class="wrap hd">
 <a class="brand" href="index.html">狸念API 文档</a>
-<nav><a href="index.html">首页</a> <a href="pricing.html">价格表</a> <a href="claude-code.html">Claude Code</a> <a href="cursor.html">Cursor</a> <a href="cherry-studio.html">Cherry Studio</a> <a href="faq.html">常见问题</a></nav>
+<nav><a href="index.html">首页</a> <a href="pricing.html">价格表</a> <a href="choose.html">选型指南</a> <a href="claude-code.html">Claude Code</a> <a href="cursor.html">Cursor</a> <a href="cherry-studio.html">Cherry Studio</a> <a href="faq.html">常见问题</a></nav>
 </div></header>
 <main><div class="wrap">
 <h1>LinianAPI</h1>
@@ -60,11 +61,11 @@ blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;colo
 <li><strong>注册</strong>：在官网注册账号。</li>
 <li><strong>充值</strong>：最低充值 ¥1 起。</li>
 <li><strong>创建令牌（Token）</strong>：在控制台创建一个 API Key。</li>
-<li><strong>选择分组</strong>：分组即档位，不同分组对应不同模型与价格（见下文「分组说明」）。</li>
+<li><strong>选择分组</strong>：分组即渠道档位，当前各分组同价，只影响可用线路与稳定性（见下文「分组说明」）。</li>
 <li><strong>调用</strong>：把 Base URL 换成 <code>https://api.linianai.com/v1</code>、API Key 换成你的令牌、模型名换成对应模型即可。</li>
 </ol>
 <h2>分组说明（档位）</h2>
-<p>LinianAPI 用「分组」区分不同档位，同一模型在不同分组下价格不同。默认分组为「经济档」。</p>
+<p>LinianAPI 用「分组」区分渠道档位。<strong>当前各分组同价</strong>（group_ratio 全为 1），分组只代表可用线路与稳定性，不影响单价。默认分组为「经济档」。</p>
 <table>
 <thead>
 <tr>
@@ -131,39 +132,45 @@ blockquote{border-left:3px solid var(--gold);margin:16px 0;padding:4px 16px;colo
 </tr>
 </tbody>
 </table>
-<p>各分组的计费系数与完整价格，见 <a href="pricing.html"><code>docs/pricing-live.md</code></a>。</p>
+<p>完整价格见 <a href="pricing.html"><code>docs/pricing-live.md</code></a>（由线上接口实时抓取生成）。</p>
 <h2>计费方式</h2>
 <ul>
-<li>按实际 tokens 计费（输入 + 输出）。</li>
-<li>人民币价 = 模型系数 × 分组系数 × 14.6（元 / 100 万 tokens）。</li>
-<li>图片 / 视频等按次计费的模型另有固定单价。</li>
+<li>按实际 tokens 计费（输入 + 输出），调用失败不扣费。</li>
+<li>人民币价 = 模型系数 × 2 × 7.3（元 / 100 万 tokens 输入）；输出价 = 输入价 × completion_ratio。</li>
+<li>图片 / 视频等按次计费的模型按张、按次或按时长计费，单价见价格表。</li>
 </ul>
 <p>完整价格表：<code>docs/pricing-live.md</code>（由线上接口实时抓取生成）。</p>
 <h2>返利规则</h2>
 <ul>
-<li>邀请人可获被邀请人实际消费金额的 <strong>10%</strong> 作为返利。</li>
-<li>返利每日结算至「推广额度」。</li>
+<li>被邀请人<strong>首次充值</strong>金额的 <strong>25%</strong> 返给邀请人（按邀请人设置的返利模式，现金或推广额度）。</li>
 <li>推广额度可转入余额。</li>
-<li>满 ¥100 可通过客服 QQ 提现。</li>
+<li>现金返利满 ¥100 可通过客服 QQ 提现。</li>
 </ul>
 <h2>新用户福利</h2>
 <ul>
-<li>注册即送 ¥1 体验额度。</li>
+<li>注册即送 <strong>¥0.3</strong> 体验额度，可直接试用任意按量模型。</li>
 </ul>
 <h2>客服</h2>
 <ul>
 <li>支持 QQ：<code>3690275016</code></li>
 </ul>
+<h2>支付方式</h2>
+<ul>
+<li>支付宝、微信（国内）</li>
+<li>USDT（TRC20，海外用户）</li>
+</ul>
 <h2>客户端配置指南</h2>
 <ul>
-<li><a href="docs/claude-code.md">Claude Code</a></li>
-<li><a href="docs/cursor.md">Cursor</a></li>
-<li><a href="docs/cherry-studio.md">Cherry Studio</a></li>
+<li><a href="claude-code.html">Claude Code</a></li>
+<li><a href="cursor.html">Cursor</a></li>
+<li><a href="cherry-studio.html">Cherry Studio</a></li>
 </ul>
+<h2>怎么选 AI API 中转站</h2>
+<p>见 <a href="choose.html">选型指南</a>：价格透明度、计费口径、失败扣费、稳定性与售后的 6 项检查清单。</p>
 <h2>常见问题</h2>
-<p>见 <a href="FAQ.md">FAQ.md</a>。</p>
+<p>见 <a href="faq.html">FAQ.md</a>。</p>
 <p><a class="cta" href="https://api.linianai.com" target="_blank" rel="noopener">进入狸念API 控制台 →</a></p>
 </div></main>
-<footer><div class="foot">© 2026 狸念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016<br><a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="https://xinquji.com/badge" alt="Featured on 新趣集" style="width:200px;height:54px;" width="200" height="54" /></a><a href="https://doforai.tools" target="_blank"><img src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54"></a></div></footer>
+<footer><div class="foot">© 2026 狸念API · 接口地址 <code>https://api.linianai.com/v1</code> · 客服 QQ 3690275016 · 更新于 2026-12-07<br><a href="https://xinquji.com" target="_blank" rel="noopener noreferrer"><img src="https://xinquji.com/badge" alt="Featured on 新趣集" style="width:200px;height:54px;" width="200" height="54" /></a><a href="https://doforai.tools" target="_blank"><img src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54"></a></div></footer>
 </body>
 </html>

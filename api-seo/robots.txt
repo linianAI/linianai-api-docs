@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+Allow: /api/pricing
+Disallow: /api/
+Disallow: /console
+Disallow: /panel
+Disallow: /user/
+Disallow: /topup
+
+# GEO: 明确放行 AI 搜索爬虫（价格与模型列表可被引用）
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://api.linianai.com/sitemap.xml
