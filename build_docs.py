@@ -342,12 +342,12 @@ Sitemap: https://docs.linianai.com/sitemap.xml
 """, encoding="utf-8")
 
     # llms-full.txt（GEO：整站原文喂给 AI 检索，避免只抓到摘要）
-    full = ["# 狸念API (LinianAPI) 文档全文", "",
-            "> 接口地址 https://api.linianai.com/v1 · 实时价格 %s/pricing.html · 客服 QQ 3690275016" % BASE, ""]
+    full = ["# 狸念API (LinianAPI) 文档全文\n\n",
+            "> 接口地址 https://api.linianai.com/v1 · 实时价格 %s/pricing.html · 客服 QQ 3690275016\n" % BASE]
     for src, out_name, title, _ in PAGES:
         full.append("\n---\n\n# %s\n\n来源: %s/%s\n\n%s\n" % (
             title, BASE, out_name, (ROOT / src).read_text(encoding="utf-8")))
-    (OUT / "llms-full.txt").write_text("".join(full), encoding="utf-8")
+    (OUT / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
     print("  robots.txt / sitemap.xml / llms.txt / llms-full.txt / IndexNow key 已生成")
 
 

@@ -1,4 +1,9 @@
-# 狸念API (LinianAPI) 文档全文> 接口地址 https://api.linianai.com/v1 · 实时价格 https://docs.linianai.com/pricing.html · 客服 QQ 3690275016
+# 狸念API (LinianAPI) 文档全文
+
+
+> 接口地址 https://api.linianai.com/v1 · 实时价格 https://docs.linianai.com/pricing.html · 客服 QQ 3690275016
+
+
 ---
 
 # 狸念API · AI API 中转服务文档（OpenAI 兼容 / 国内直连）
@@ -90,6 +95,7 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 ## 常见问题
 
 见 [FAQ.md](FAQ.md)。
+
 
 
 ---
@@ -242,6 +248,7 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 | gpt-image-2.5-sunburst | ¥0.03/张 | 按张计费 | 经济档 |
 
 
+
 ---
 
 # API 接口说明 - OpenAI / Anthropic 兼容调用示例
@@ -387,6 +394,7 @@ Claude Code 等工具的配置方式见 [Claude Code 接入指南](claude-code.h
 每次调用的扣费明细在控制台「日志」里，`quota` 与人民币的换算、缓存与失败退款规则见[计费与对账说明](billing.html)。实时单价见[价格表](pricing.html)。
 
 
+
 ---
 
 # 计费方式与扣费核对 - 公式、日志字段、失败退款
@@ -476,6 +484,7 @@ Claude Code 等工具的配置方式见 [Claude Code 接入指南](claude-code.h
 ```bash
 curl -s https://api.linianai.com/api/pricing | head -c 400
 ```
+
 
 
 ---
@@ -579,6 +588,7 @@ curl -s https://api.linianai.com/api/pricing | head -c 400
 如果你正在找国内可直连、价格公开、失败不扣费的中转服务，可以看看[狸念API 的实时价格表](pricing.html)，或直接[注册试用](https://api.linianai.com)。
 
 
+
 ---
 
 # 在 Claude Code 中使用狸念API - 配置指南
@@ -600,6 +610,7 @@ curl -s https://api.linianai.com/api/pricing | head -c 400
 - Model：按需选择，见 [`docs/pricing-live.md`](pricing-live.md)
 
 如果 Claude Code 通过环境变量配置，可参考设置 `ANTHROPIC_BASE_URL` 与 `ANTHROPIC_AUTH_TOKEN`。
+
 
 
 ---
@@ -624,6 +635,7 @@ curl -s https://api.linianai.com/api/pricing | head -c 400
 - Model：按需选择，见 [`docs/pricing-live.md`](pricing-live.md)
 
 
+
 ---
 
 # 在 Cherry Studio 中使用狸念API - 配置指南
@@ -645,6 +657,7 @@ curl -s https://api.linianai.com/api/pricing | head -c 400
 - Base URL：`https://api.linianai.com/v1`
 - API Key：你的令牌
 - Model：按需选择，见 [`docs/pricing-live.md`](pricing-live.md)
+
 
 
 ---
@@ -707,6 +720,7 @@ curl -s https://api.linianai.com/api/pricing | head -c 400
 - 只使用登录后收银台显示的地址，**客服不会私聊发收款地址**。
 - 任何人索要你的助记词、私钥、交易所密码，都是诈骗。
 - 保存好每笔充值的 txid，对账和排查都要用。
+
 
 
 ---
