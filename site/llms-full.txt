@@ -106,7 +106,7 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 
 # LinianAPI 价格表（实时抓取）
 
-> 数据更新时间：2026-12-12T21:20:20+0800（价格没有变化时不重写本文件）
+> 数据更新时间：2026-12-12T22:19:00+0800（价格没有变化时不重写本文件）
 > 数据来源：`GET https://api.linianai.com/api/pricing`（pricing_version `a42d372ccf0b5dd13ecf7120`）
 
 ## 计费公式
@@ -145,7 +145,7 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 | claude-haiku-4-5-20251001 | 2.4 | 12 |  | 经济档 |
 | claude-opus-4-6 | 4.8 | 24.0001 |  | Claude稳定·正价会员、经济档 |
 | codex-auto-review | 2.7 | 32.4001 |  | 经济档 |
-| deepseek-v4.1-flash-1017 | 0.95 | 3.8 |  | 经济档、国模稳定组 |
+| deepseek-v4.1-flash-1017 | 0.95 | 3.8 |  | 经济档、国模官方Key、国模稳定组 |
 | gemini-3.5-flash | 6 | 36 |  | 经济档 |
 | glm-4.5-air | 0.76 | 5.7 | 长上下文 ≥32K tokens：¥1.14/¥7.6 | 经济档 |
 | glm-4.7 | 2.85 | 13.3 | 长上下文 ≥32K tokens：¥3.8/¥15.2 | 经济档 |
@@ -189,8 +189,8 @@ LinianAPI 用「分组」区分渠道档位。**当前各分组同价**（group_
 | gpt-6.2-astra | 1.44 | 7.2001 |  | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6.2-sol | 0.6001 | 3.0003 |  | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6.3-astra | 4.08 | 20.4 | 长上下文 ≥272K tokens：¥8.16/¥30.6 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·极速 |
-| deepseek-v4-pro | 1.46 | 4.38 |  | 经济档、国模稳定组 |
-| deepseek-v4.1-flash | 0.95 | 3.8 |  | 经济档、国模稳定组 |
+| deepseek-v4-pro | 0.87 | 2.61 |  | 经济档、国模官方Key、国模稳定组 |
+| deepseek-v4.1-flash | 0.95 | 3.8 |  | 经济档、国模官方Key、国模稳定组 |
 | glm-5.2 | 7.6 | 26.6 |  | 经济档 |
 | glm-5.3 | 7.6 | 26.6 |  | 经济档、国模官方Key、国模稳定组 |
 | glm-5.3-flash | 0.76 | 2.66 |  | 经济档、国模官方Key、国模稳定组 |
