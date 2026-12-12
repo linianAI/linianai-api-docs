@@ -1,6 +1,6 @@
 # LinianAPI 价格表（实时抓取）
 
-> 数据更新时间：2026-12-12T20:08:18+0800（价格没有变化时不重写本文件）
+> 数据更新时间：2026-12-12T21:00:08+0800（价格没有变化时不重写本文件）
 > 数据来源：`GET https://api.linianai.com/api/pricing`（pricing_version `a42d372ccf0b5dd13ecf7120`）
 
 ## 计费公式
@@ -35,11 +35,11 @@
 
 | 模型 | 输入价 | 输出价 | 可用分组 |
 |---|---|---|---|
-| claude-fable-5-2 | 19.2 | 96 | 经济档 |
-| claude-haiku-4-5-20251001 | 6.935 | 34.675 | 经济档 |
-| claude-opus-4-6 | 34.675 | 173.375 | Claude稳定·正价会员、经济档 |
+| claude-fable-5-2 | 9.6 | 48.0001 | 经济档 |
+| claude-haiku-4-5-20251001 | 2.4 | 12 | 经济档 |
+| claude-opus-4-6 | 4.8 | 24.0001 | Claude稳定·正价会员、经济档 |
 | codex-auto-review | 2.7 | 32.4001 | 经济档 |
-| deepseek-v4.1-flash-1017 | 1.095 | 4.38 | 经济档、国模稳定组 |
+| deepseek-v4.1-flash-1017 | 0.95 | 3.8 | 经济档、国模稳定组 |
 | gemini-3.5-flash | 6 | 36 | 经济档 |
 | glm-4.5-air | 0.76 | 5.7 | 经济档 |
 | glm-4.7 | 2.85 | 13.301 | 经济档 |
@@ -53,15 +53,15 @@
 | kimi-k2.6 | 6.175 | 25.651 | 经济档 |
 | kimi-k2.7-code | 6.175 | 25.651 | 经济档 |
 | kimi-k2.7-code-highspeed | 12.35 | 51.3019 | 经济档 |
-| kimi-k3.1-pro-highspeed | 24.7 | 129.2057 | 经济档、国模官方Key、国模稳定组 |
-| claude-fable-5 | 48.034 | 240.17 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude纯血·Vertex官方、经济档 |
-| claude-fable-5-1 | 48.034 | 240.17 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude纯血·Vertex官方、经济档 |
-| claude-haiku-5-5 | 0.7008 | 3.504 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
-| claude-opus-4-7 | 34.675 | 173.375 | Claude纯血·AWS、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
-| claude-opus-4-8 | 34.675 | 173.375 | Claude纯血·AWS、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
-| claude-opus-5 | 35.04 | 175.2 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
-| claude-opus-5-5 | 28.032 | 140.16 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
-| claude-sonnet-4-6 | 21.024 | 105.12 | Claude纯血·AWS、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
+| kimi-k3.1-pro-highspeed | 12.48 | 65.2829 | 经济档、国模官方Key、国模稳定组 |
+| claude-fable-5 | 12 | 60 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude纯血·Vertex官方、经济档 |
+| claude-fable-5-1 | 12 | 60 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude纯血·Vertex官方、经济档 |
+| claude-haiku-5-5 | 0.24 | 1.2 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
+| claude-opus-4-7 | 4.8 | 24.0001 | Claude纯血·AWS、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
+| claude-opus-4-8 | 4.8 | 24.0001 | Claude纯血·AWS、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
+| claude-opus-5 | 4.8 | 24.0001 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
+| claude-opus-5-5 | 3.84 | 19.2 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
+| claude-sonnet-4-6 | 2.88 | 14.4001 | Claude纯血·AWS、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
 | claude-sonnet-5 | 1.92 | 9.6 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
 | claude-sonnet-5-5 | 1.92 | 9.6 | Claude纯血·AWS、Claude纯血·Max毛子、Claude纯血·Max真签、Claude稳定·正价会员、Claude纯血·Vertex官方、经济档 |
 | gemini-3-flash-preview | 2 | 12 | 经济档 |
@@ -72,25 +72,25 @@
 | gemini-4-carbon | 16 | 80 | 经济档 |
 | gemini-4-hydrogen | 6 | 30 | 经济档 |
 | gemini-4-neon | 12 | 60 | 经济档 |
-| kimi-k3 | 13.2 | 66 | 经济档、国模官方Key、国模稳定组 |
-| kimi-k3.1-pro | 8.58 | 44.882 | 经济档、国模官方Key、国模稳定组 |
+| kimi-k3 | 9.6 | 48.0001 | 经济档、国模官方Key、国模稳定组 |
+| kimi-k3.1-pro | 6.24 | 32.6415 | 经济档、国模官方Key、国模稳定组 |
 | gpt-5.6-sol | 1.4994 | 8.9965 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-5.6-terra | 0.6001 | 3.6004 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
-| gpt-6-astra | 13.14 | 65.7 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
+| gpt-6-astra | 1.8 | 9 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6-sol | 0.6001 | 3.0003 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6.1-sol | 0.6001 | 3.0003 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6.1-terra | 0.3504 | 1.752 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
-| gpt-6.2-astra | 10.512 | 52.56 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
+| gpt-6.2-astra | 1.44 | 7.2001 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6.2-sol | 0.6001 | 3.0003 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·Pro不降智、GPT纯血·企业组、GPT稳定·极速 |
 | gpt-6.3-astra | 4.08 | 20.4 | 经济档、GPT纯血·官方Key、GPT稳定·Pro、GPT稳定·极速 |
 | deepseek-v4-pro | 1.46 | 4.38 | 经济档、国模稳定组 |
-| deepseek-v4.1-flash | 1.095 | 4.38 | 经济档、国模稳定组 |
+| deepseek-v4.1-flash | 0.95 | 3.8 | 经济档、国模稳定组 |
 | glm-5.2 | 7.6 | 26.6 | 经济档 |
 | glm-5.3 | 7.6 | 26.6 | 经济档、国模官方Key、国模稳定组 |
 | glm-5.3-flash | 0.76 | 2.66 | 经济档、国模官方Key、国模稳定组 |
-| grok-4.5 | 4.38 | 13.14 | 经济档 |
-| grok-4.6 | 4.38 | 13.14 | 经济档 |
-| grok-4.7 | 4.38 | 13.14 | 经济档 |
+| grok-4.5 | 0.96 | 2.88 | 经济档 |
+| grok-4.6 | 0.96 | 2.88 | 经济档 |
+| grok-4.7 | 0.96 | 2.88 | 经济档 |
 
 **分时计价模型**（工作日高峰/闲时不同价）：
 
@@ -105,12 +105,12 @@
 | happywan | ¥0.3103/秒 · ¥0.63/秒 · ¥1.2498/秒 | 按时长计费（秒 × 单价） | 经济档 |
 | happywan-prime | ¥0.4701/秒 · ¥0.9402/秒 · ¥1.8798/秒 | 按时长计费（秒 × 单价） | 经济档 |
 | kling-image-3.0 | ¥0.2088/张 | 按张计费 | 经济档 |
-| nano-banana-2 | ¥2.5196/张 | 按张计费 | 经济档 |
-| nano-banana-2.1 | ¥2.8796/张 | 按张计费 | 经济档 |
+| nano-banana-2 | ¥1.26/张 | 按张计费 | 经济档 |
+| nano-banana-2.1 | ¥1.44/张 | 按张计费 | 经济档 |
 | wan2.7-i2v | ¥0.6256/秒 · ¥1.0432/秒 | 按时长计费（秒 × 单价） | 经济档 |
 | wan3.0-video | ¥0.3132/秒 · ¥0.6256/秒 · ¥1.2512/秒 | 按时长计费（秒 × 单价） | 经济档 |
 | z-image-turbo | ¥0.1044/张 | 按张计费 | 经济档 |
-| gemini-3-pro-image-preview | ¥2.6396/张 | 按张计费 | 经济档 |
+| gemini-3-pro-image-preview | ¥1.32/张 | 按张计费 | 经济档 |
 | MiniMaxH3-2k-按次 | ¥18.469/次 |  | 经济档 |
 | MiniMaxH3-720p-按次 | ¥18.8939/次 |  | 经济档 |
 | gpt-image-2 | ¥0.33/张 | 按张计费 | 经济档 |
