@@ -1,6 +1,6 @@
 # 狸念API (LinianAPI)
 
-> 国内直连的 AI API 中转服务：一个地址、一个令牌调用 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等 70 个模型，兼容 OpenAI 接口格式，按量计费、失败不扣费。
+> 国内直连的 AI API 中转服务：一个地址、一个令牌调用 Claude、GPT、DeepSeek、GLM、Kimi、Grok、Gemini 等 73 个模型，兼容 OpenAI 接口格式，按量计费、失败不扣费。
 
 接口地址（Base URL）：https://api.linianai.com/v1
 协议：OpenAI 兼容（/v1/chat/completions 等），另有 Anthropic 原生 /v1/messages
