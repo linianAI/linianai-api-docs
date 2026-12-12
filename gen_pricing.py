@@ -49,6 +49,19 @@ def token_prices(item):
     cr = float(item.get("completion_ratio") or 0)
     if expr and (" p " in expr or "p *" in expr or "p*" in expr) and "image_count" not in expr:
         # 表达式按 token 计费：系数就是 $/1M
+        # 长上下文档：len < 32000 ? tier("in32000", ...) : tier("over32000", ...)
+        # 不单独标出来，客户在价格页只看到短档价，超长请求被按长档扣费会觉得对不上账。
+        lm = re.search(
+            r'len\s*<\s*(\d+)\s*\?\s*tier\("[^"]*",(.*?)\)\s*:\s*tier\("[^"]*",(.*)\)\s*$', expr)
+        if lm:
+            def coef(body, var):
+                mm = re.search(r'(?<![a-z])' + var + r'\s*\*\s*([\d.]+)', body)
+                return float(mm.group(1)) * PRICE if mm else 0.0
+            sp, sc = coef(lm.group(2), 'p'), coef(lm.group(2), 'c')
+            lp, lc = coef(lm.group(3), 'p'), coef(lm.group(3), 'c')
+            note = "长上下文 ≥%sK tokens：¥%s/¥%s" % (
+                money(float(lm.group(1)) / 1000), money(lp), money(lc))
+            return sp, sc, note
         tiers = re.findall(
             r'tier\("([^"]+)",\s*p\s*\*\s*([\d.]+)\s*\+\s*c\s*\*\s*([\d.]+)\s*\)', expr)
         if tiers:
@@ -150,7 +163,7 @@ def main():
         tp = token_prices(it)
         if tp and tp[0] is not None:
             token_rows.append((vendors.get(it.get("vendor_id"), ""), name,
-                               money(tp[0]), money(tp[1]), gtxt))
+                               money(tp[0]), money(tp[1]), tp[2], gtxt))
         elif tp and tp[2].startswith("按 token 分时"):
             notes.append((vendors.get(it.get("vendor_id"), ""), name, tp[2], gtxt))
 
@@ -177,10 +190,10 @@ def main():
         L.append("| `%s` | %s |" % (k, groups[k]))
     L.append("")
     L.append("## 按量模型价格（元 / 100 万 tokens）\n")
-    L.append("| 模型 | 输入价 | 输出价 | 可用分组 |")
-    L.append("|---|---|---|---|")
-    for _, name, pi, po, gtxt in token_rows:
-        L.append("| %s | %s | %s | %s |" % (name, pi, po, gtxt))
+    L.append("| 模型 | 输入价 | 输出价 | 备注 | 可用分组 |")
+    L.append("|---|---|---|---|---|")
+    for _, name, pi, po, note, gtxt in token_rows:
+        L.append("| %s | %s | %s | %s | %s |" % (name, pi, po, note, gtxt))
     if notes:
         L.append("")
         L.append("**分时计价模型**（工作日高峰/闲时不同价）：\n")
